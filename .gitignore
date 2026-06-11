@@ -1,0 +1,17 @@
+# 로그인 세션/쿠키 — 절대 커밋 금지 (계정 탈취 위험)
+.chrome-profile/
+
+# 개인 설정 (각자 config.example.toml을 복사해서 사용)
+config.toml
+
+# 실행 로그 (강의명·출결 등 개인정보 포함)
+run.log
+*.log
+nohup.out
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.python-version

@@ -1,0 +1,46 @@
+# 설정 템플릿 — 이 파일을 config.toml 로 복사한 뒤 값을 채우세요.
+#   cp config.example.toml config.toml
+# (config.toml 은 .gitignore 처리되어 커밋되지 않습니다)
+
+# 시작 URL — 자기 과목의 영상(모듈 항목) 페이지 주소 하나.
+# 브라우저 주소창에서 .../courses/<코스번호>/modules/items/<항목번호> 형태를 복사해 넣으세요.
+# 어느 항목이든 상관없습니다(전체 주차를 자동 순회함).
+start_url = "https://mylms.korea.ac.kr/courses/00000/modules/items/0000000"
+
+# 재생 속도. 출결은 1배속까지만 인정되므로 1.0 유지 권장.
+speed = 1.0
+
+# 영상 음소거 (자동재생 정책상 권장)
+mute = true
+
+# 창을 띄울지 여부. 로그인/시청에 필요하므로 false(보임) 유지.
+headless = false
+
+# 로그인 세션이 저장되는 Chrome 프로필 디렉터리 (자동 생성, 커밋 안 됨)
+user_data_dir = ".chrome-profile"
+
+# 영상 1편 안전 타임아웃(분). 초과하면 그 영상은 건너뜀(무한루프 방지).
+per_item_timeout_min = 180
+
+# 재생위치(currentTime)가 이 시간(초) 동안 안 늘면 멈춤으로 보고 play() 재시도.
+stall_seconds = 40
+
+# 영상이 없는 항목(과제/페이지 등)을 만나면 건너뛸지.
+skip_non_video = true
+
+# 이어보기 팝업("이전에 보던 지점부터?") 처리: yes=이어서, no=처음부터
+resume_choice = "yes"
+
+# --- 폰 알림 (선택, ntfy.sh) ---
+# 폰에 ntfy 앱 설치 → 아래 토픽을 구독하면 영상 완료마다 푸시가 온다.
+# 토픽은 남들이 추측 못 할 고유한 문자열로 직접 정하세요 (예: lms-내별명-무작위문자).
+# 비워두면 알림 끔.
+ntfy_topic = ""
+ntfy_server = "https://ntfy.sh"
+
+# 출결현황 페이지 URL. 비우면 시작 시 좌측 '출결현황' 메뉴로 자동 탐색.
+attendance_url = ""
+
+# --- 셀렉터 override (보통 비워둠. 플레이어가 다르면 --inspect 로그 보고 채움) ---
+next_button_selector = ""
+video_selector = "video"
